@@ -2,21 +2,36 @@ from typing import Tuple
 
 import numpy as np
 
+class Ansi:
+    RESET   = "\033[0m"
+    BOLD    = "\033[1m"
+
+    RED     = "\033[31m"
+    GREEN   = "\033[32m"
+    YELLOW  = "\033[33m"
+    BLUE    = "\033[34m"
+    CYAN    = "\033[36m"
+    GRAY    = "\033[90m"
+
 
 def print_header(title: str) -> None:
     line = "=" * len(title)
-    print(f"\n{title}\n{line}")
+    print(f"\n{Ansi.BOLD}{Ansi.CYAN}{title}{Ansi.RESET}")
+    print(f"{Ansi.CYAN}{line}{Ansi.RESET}")
 
 
 def print_kv(label: str, value: str) -> None:
-    print(f"{label:<25} : {value}")
+    print(
+        f"{Ansi.GRAY}{label:<25}{Ansi.RESET} : "
+        f"{Ansi.BOLD}{value}{Ansi.RESET}"
+    )
 
 def print_rolling_stats(errors: np.ndarray) -> None:
     print_header("Rolling Window Evaluation")
 
     print_kv("Window Count", f"{len(errors)}")
-    print_kv("Mean MSE",     f"{errors.mean():5.2f}")
-    print_kv("Std Dev",      f"{errors.std():5.2f}")
+    print_kv("Mean MSE",     f"{Ansi.GREEN}{errors.mean():5.2f}{Ansi.RESET}")
+    print_kv("Std Dev",      f"{Ansi.YELLOW}{errors.std():5.2f}{Ansi.RESET}")
     print_kv("Min MSE",      f"{errors.min():4.2f}")
     print_kv("Max MSE",      f"{errors.max():5.2f}")
 
@@ -27,12 +42,18 @@ def print_forecast(
     
     print_header("6-Month Forecast")
 
-    print(f"{'Month':>6} | {'Forecasted Sales':>18}")
-    print("-" * 28)
+    print(
+        f"{Ansi.BLUE}{'Month':>6}{Ansi.RESET} | "
+        f"{Ansi.BLUE}{'Forecasted Sales':>18}{Ansi.RESET}"
+    )
+    print(f"{Ansi.GRAY}{"-" * 28}{Ansi.RESET}")
 
     for i, value in enumerate(forecast):
         month = start_month + i
-        print(f"{month:6d} | {value:18.2f}")
+        print(
+            f"{Ansi.GRAY}{month:6d}{Ansi.RESET} | "
+            f"{Ansi.GREEN}{value:18.2f}{Ansi.RESET}"
+        )
 
 
 def generate_synthetic_data() -> Tuple[np.ndarray, np.ndarray]:
