@@ -1,3 +1,17 @@
+# ===================================================================================
+# Sales Forecasting with Linear Regression
+# The only external dependency is numpy, and is designed to run in a standard Python 3 environment.
+# Colorful console output is used for better readability.
+# ************************************************************************************
+# This script generates synthetic monthly sales data, fits a linear regression model
+# with trend and seasonality components, evaluates the model using rolling window validation,
+# and forecasts sales for the next 6 months.
+# ************************************************************************************
+# Author: Mike5493
+# Date: 2026-01-07
+# ====================================================================================
+
+
 from typing import Tuple
 
 import numpy as np
@@ -69,9 +83,9 @@ def generate_synthetic_data() -> Tuple[np.ndarray, np.ndarray]:
 
     sales = (
         100
-        + 2.0 * t  # trend
+        + 2.0 * t                            # trend
         + 20.0 * np.sin(2 * np.pi * t / 12)  # seasonality
-        + rng.normal(0, 5, size=N)  # noise
+        + rng.normal(0, 5, size=N)           # noise
     )
 
     return t, sales
